@@ -31,8 +31,6 @@ jobs:
       # fail_on_error: a data-fetch error aborts the job before the push step, so
       # the output branch keeps the last good card instead of a "Something went
       # wrong" error card
-      # NOTE: stats steps must run before snk, which is a docker action running as
-      # root — dist/ must be created by the runner user or these steps get EACCES
       - name: generate github stats card
         uses: stats-organization/github-readme-stats-action@v2
         with:
@@ -51,9 +49,9 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
-      # generates a snake game from a github user (<github_user_name>) contributions graph, output a svg animation at <svg_out_path>
+      # Both themes use SVG. The JS action avoids a Docker Hub pull during job setup.
       - name: generate github-contribution-grid-snake.svg
-        uses: Platane/snk@v3
+        uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
